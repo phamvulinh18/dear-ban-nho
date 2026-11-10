@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vũ Trụ Ngày Em Ra Đời · Pink Galaxy Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="is-intro">
+    <!-- 5s Pink Matrix Rain + Particle Countdown Intro -->
+    <div id="intro-countdown-overlay" class="intro-overlay" aria-live="polite">
+      <canvas id="matrix-canvas" aria-label="Đếm ngược sinh nhật 5 giây"></canvas>
+
+      <div id="rotate-reminder" class="rotate-reminder">
+        <div class="phone-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 56" width="28" height="44" fill="none">
+            <rect x="3" y="3" width="30" height="50" rx="6" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="18" cy="46" r="2" fill="currentColor" />
+            <line x1="13" y1="8" x2="23" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <p class="rotate-text">Hãy xoay ngang điện thoại để bắt đầu ↻</p>
+      </div>
+    </div>
+
+    <canvas id="scene-canvas" aria-label="Không gian ngân hà sinh nhật 3D"></canvas>
+
+    <!-- Header bar: Act navigation + Audio toggle -->
+    <header class="top-hud">
+      <div class="brand-badge">
+        <span class="sparkle-dot"></span>
+        <span id="hud-date">11-11-2008</span>
+      </div>
+
+      <nav class="act-pills" aria-label="Chuyển hồi trải nghiệm">
+        <button class="act-pill is-active" data-act="1">I · Thiên Hà</button>
+        <button class="act-pill" data-act="2">II · Bánh &amp; Nến</button>
+        <button class="act-pill" data-act="3">III · Ký Ức</button>
+        <button class="act-pill" data-act="4">IV · Điều Ước</button>
+      </nav>
+
+      <button id="audio-toggle" class="icon-btn" type="button" aria-label="Bật hoặc tắt nhạc nền">
+        <span class="audio-wave" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span id="audio-label">Nhạc: Tắt</span>
+      </button>
+    </header>
+
+    <!-- Balloon delivery & falling love-letters progress bar -->
+    <div id="balloon-progress-dock" class="balloon-progress-dock hidden" aria-live="polite">
+      <div class="balloon-progress-card">
+        <div class="balloon-progress-head">
+          <span id="balloon-progress-label">Khinh khí cầu đang mang tâm thư tới...</span>
+          <span id="balloon-progress-pct" class="balloon-progress-pct">0%</span>
+        </div>
+        <div class="balloon-progress-track">
+          <div id="balloon-progress-fill" class="balloon-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Act 1: Intro Galaxy -->
+    <section id="panel-act-1" class="stage-panel" aria-live="polite">
+      <div class="glass-hero">
+        <p class="eyebrow" id="intro-eyebrow">Chúc mừng sinh nhật · Tuổi 18</p>
+        <h1 class="hero-title hidden" id="intro-title"></h1>
+        <p class="hero-subtitle" id="intro-subtitle">
+          Hôm nay là một ngày thật đặc biệt, ngày mà một cô gái đáng yêu xuất hiện trên thế giới. Chúc em tuổi mới luôn xinh đẹp, hạnh phúc và rạng rỡ. Mong rằng những điều tuyệt vời nhất sẽ đến với em nha <strong class="highlight-name">Chip</strong>🐤 🎀
+        </p>
+        <button id="btn-open-gift" class="glow-btn" type="button">
+          <span id="intro-btn-label">Chạm để mở món quà bất ngờ</span>
+          <span class="btn-arrow">✦</span>
+        </button>
+      </div>
+      <p class="drag-hint">Kéo để xoay thiên hà · Cuộn để thu phóng</p>
+    </section>
+
+    <!-- Act 2: Clean 3D Birthday Cake + minimal floating blow controls -->
+    <section id="panel-act-2" class="stage-panel" aria-live="polite">
+      <div class="mini-cake-bar">
+        <div id="candle-controls" class="mini-pill-group">
+          <button id="btn-hold-blow" class="glow-btn mini-btn" type="button">
+            <span class="hold-fill" id="hold-fill"></span>
+            <span class="hold-label" id="hold-label">Chạm giữ thổi nến</span>
+          </button>
+          <button id="btn-mic-blow" class="ghost-btn mini-btn" type="button">
+            🎙️ Thổi bằng Mic
+          </button>
+        </div>
+
+        <div id="post-blow-actions" class="mini-pill-group hidden">
+          <button id="btn-relight" class="ghost-btn mini-btn" type="button">Thắp lại nến</button>
+          <button id="btn-to-act-3" class="glow-btn mini-btn" type="button">Xem Ký Ức ✦</button>
+        </div>
+        <p id="mic-status" class="mini-status hidden"></p>
+      </div>
+    </section>
+
+    <!-- Act 3: Floating Memory Polaroids -->
+    <section id="panel-act-3" class="stage-panel" aria-live="polite"></section>
+
+    <!-- Act 2 Post-Blow Wish Popup -->
+    <div id="blow-wish-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="blow-wish-text">
+      <div class="wish-popup-card">
+        <button id="blow-wish-close" class="modal-close wish-popup-x" type="button" aria-label="Đóng thông báo">✕</button>
+        <div class="wish-popup-badge" aria-hidden="true">🕯️✨</div>
+        <p id="blow-wish-text" class="wish-popup-text">
+          Chúc mọi điều ước của <strong class="highlight-name">Chip 🐤</strong> sẽ luôn thành hiện thực nhé :33
+        </p>
+        <button id="blow-wish-ok" class="glow-btn mini-btn" type="button">Nhận lời chúc ✦</button>
+      </div>
+    </div>
+
+    <!-- Polaroid Zoom Lightbox (photo-only, no text) -->
+    <div id="polaroid-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
+      <div class="polaroid-frame-lg">
+        <button id="modal-close" class="modal-close" type="button" aria-label="Đóng ảnh">✕</button>
+        <img id="modal-image" class="modal-photo" alt="Ảnh kỷ niệm sinh nhật" />
+      </div>
+    </div>
+
+    <!-- Act 4: Interactive Envelope & Pop-out Pre-filled Letter -->
+    <section id="panel-act-4" class="stage-panel" aria-live="polite">
+      <div class="letter-stage">
+        <div id="envelope-wrapper" class="envelope-wrapper">
+          <button id="btn-open-envelope" class="envelope-box" type="button" aria-label="Chạm để mở lá thư">
+            <!-- Envelope base + deep starry rose inner lining -->
+            <div class="envelope-back">
+              <span class="envelope-recipient">To: Chip · 18 ✦</span>
+            </div>
+
+            <!-- Peeking cream stationery sheet sliding upward on open -->
+            <div class="envelope-paper-peek">
+              <span class="peek-crest">♥</span>
+              <span class="peek-line"></span>
+              <span class="peek-line short"></span>
+            </div>
+
+            <!-- Realistic curved SVG pocket folds (left, right, bottom overlap) -->
+            <svg class="envelope-pocket-svg" viewBox="0 0 320 210" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="envLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffd9eb" />
+                  <stop offset="100%" stop-color="#f7a8cf" />
+                </linearGradient>
+                <linearGradient id="envRight" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffd0e7" />
+                  <stop offset="100%" stop-color="#f39ac6" />
+                </linearGradient>
+                <linearGradient id="envBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe5f2" />
+                  <stop offset="100%" stop-color="#f59dc8" />
+                </linearGradient>
+                <filter id="foldShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#7c1d4f" flood-opacity="0.22" />
+                </filter>
+              </defs>
+              <path d="M0,0 L152,114 L0,210 Z" fill="url(#envLeft)" />
+              <path d="M320,0 L168,114 L320,210 Z" fill="url(#envRight)" />
+              <path
+                d="M0,210 L146,104 Q160,94 174,104 L320,210 Z"
+                fill="url(#envBottom)"
+                filter="url(#foldShadow)"
+              />
+              <path
+                d="M14,209 L146,104 Q160,94 174,104 L306,209"
+                fill="none"
+                stroke="rgba(255,255,255,0.6)"
+                stroke-width="1.2"
+              />
+            </svg>
+
+            <!-- 3D Flipping Top Flap (rounded point + gold hairline) -->
+            <div class="envelope-flap">
+              <svg class="envelope-flap-svg" viewBox="0 0 320 132" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="envFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff0f8" />
+                    <stop offset="65%" stop-color="#ffc2df" />
+                    <stop offset="100%" stop-color="#f48fc0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,0 L320,0 L176,118 Q160,130 144,118 Z" fill="url(#envFlapGrad)" />
+                <path
+                  d="M10,2 L145,114 Q160,126 175,114 L310,2"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.7)"
+                  stroke-width="1.4"
+                />
+              </svg>
+            </div>
+
+            <!-- Organic Melted Crimson-Rose Wax Seal -->
+            <div class="envelope-seal" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="48" height="48">
+                <defs>
+                  <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ff78b8" />
+                    <stop offset="55%" stop-color="#d82774" />
+                    <stop offset="100%" stop-color="#8a1247" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M32,4 C39,3 45,7 51,10 C57,13 61,21 59,29 C61,36 58,45 52,51 C46,57 38,60 30,59 C22,61 13,56 9,49 C4,42 3,34 6,26 C5,18 10,11 17,7 C22,4 27,4 32,4 Z"
+                  fill="url(#waxGrad)"
+                />
+                <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(255,230,242,0.45)" stroke-width="1.4" />
+                <path
+                  d="M32,42 C32,42 20,34 20,26 C20,22 23,19 27,19 C29.5,19 31.2,20.5 32,22.4 C32.8,20.5 34.5,19 37,19 C41,19 44,22 44,26 C44,34 32,42 32,42 Z"
+                  fill="#ffe8f3"
+                />
+              </svg>
+            </div>
+
+            <span class="envelope-hint">Chạm để mở lá thư 💌</span>
+          </button>
+
+          <article id="letter-sheet" class="letter-sheet hidden" aria-hidden="true">
+            <button id="btn-close-envelope" class="sheet-close" type="button" aria-label="Gấp lại lá thư">✕</button>
+            <div class="sheet-ornament" aria-hidden="true">✦ 18 ✦</div>
+            <h2 class="letter-greeting" id="letter-greeting">Gửi Kiều Phương,</h2>
+            <div id="letter-body" class="letter-body"></div>
+            <p class="letter-signature" id="letter-signature"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
